@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Venda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5" style="max-width: 750px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Nova Venda</h4>
+        </div>
+        <div class="card-body p-4">
+            <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+            <form action="/vendas/salvar" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Cliente:</label>
+                    <select name="clienteId" class="form-select" required>
+                        <option value="">Selecione o cliente...</option>
+                        <option th:each="cli : ${clientes}"
+                                th:value="${cli.id}"
+                                th:text="${cli.nome}"></option>
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="col mb-3">
+                        <label class="form-label">Data:</label>
+                        <input type="date" name="data" class="form-control" required>
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label">Forma de Pagamento:</label>
+                        <select name="formaPagamento" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                            <option value="Cartao de Credito">Cartao de Credito</option>
+                            <option value="Cartao de Debito">Cartao de Debito</option>
+                            <option value="Pix">Pix</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr>
+                <h5 class="mb-3">Produtos</h5>
+
+                <div id="itens">
+                    <div class="row mb-2 item-linha">
+                        <div class="col-7">
+                            <select name="produtoIds" class="form-select produto-select">
+                                <option value="">Selecione o produto...</option>
+                                <option th:each="p : ${produtos}"
+                                        th:value="${p.id}"
+                                        th:text="${p.nome} + ' — R$ ' + ${#numbers.formatDecimal(p.preco, 1, 2)} + ' (estoque: ' + ${p.quantidade} + ')'">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-3">
+                            <input type="number" name="quantidades" class="form-control"
+                                   placeholder="Qtd" min="1" value="1">
+                        </div>
+                        <div class="col-2">
+                            <button type="button" class="btn btn-outline-danger w-100"
+                                    onclick="removerLinha(this)">Remover</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-outline-secondary mb-4"
+                        onclick="adicionarProduto()">+ Adicionar Produto</button>
+
+                <div class="mb-3">
+                    <label class="form-label">Observacoes:</label>
+                    <textarea name="observacoes" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="/vendas" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-dark">Finalizar Venda</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function adicionarProduto() {
+        const modelo = document.querySelector('.item-linha');
+        const clone = modelo.cloneNode(true);
+        clone.querySelector('select').value = '';
+        clone.querySelector('input').value = 1;
+        document.getElementById('itens').appendChild(clone);
+    }
+
+    function removerLinha(btn) {
+        const linhas = document.querySelectorAll('.item-linha');
+        if (linhas.length > 1) {
+            btn.closest('.item-linha').remove();
+        }
+    }
+</script>
+</body>
+</html>

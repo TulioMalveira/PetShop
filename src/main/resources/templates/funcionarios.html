@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-secondary">Funcionarios</h2>
+        <div>
+            <a th:href="@{/}" class="btn btn-outline-secondary me-2">Voltar ao Menu</a>
+            <a th:href="@{/funcionarios/novo}" class="btn btn-secondary">Novo Funcionario</a>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" id="campoPesquisa" class="form-control"
+               placeholder="Pesquisar por nome ou cargo...">
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0" id="tabelaFuncionarios">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Cargo</th>
+                        <th>Telefone</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="f : ${funcionarios}">
+                        <td th:text="${f.id}"></td>
+                        <td th:text="${f.nome}"></td>
+                        <td th:text="${f.cargo}"></td>
+                        <td th:text="${f.telefone}"></td>
+                        <td>
+                            <a th:href="@{/funcionarios/editar/{id}(id=${f.id})}"
+                               class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                            <a th:href="@{/funcionarios/excluir/{id}(id=${f.id})}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Deseja excluir este funcionario?')">Excluir</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(funcionarios)}">
+                        <td colspan="6" class="text-center text-muted py-4">Nenhum funcionario cadastrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('campoPesquisa').addEventListener('keyup', function () {
+        const termo = this.value.toLowerCase();
+        const linhas = document.querySelectorAll('#tabelaFuncionarios tbody tr');
+        linhas.forEach(linha => {
+            linha.style.display = linha.textContent.toLowerCase().includes(termo) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

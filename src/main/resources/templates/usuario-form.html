@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5" style="max-width: 500px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Novo Usuario</h4>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/usuarios/salvar}" th:object="${usuario}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome completo:</label>
+                    <input type="text" th:field="*{nome}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Username:</label>
+                    <input type="text" th:field="*{username}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Senha:</label>
+                    <input type="password" th:field="*{password}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Perfil:</label>
+                    <select th:field="*{perfil}" class="form-select" required>
+                        <option value="">Selecione...</option>
+                        <option value="ADMINISTRADOR">Administrador</option>
+                        <option value="VETERINARIO">Veterinario</option>
+                        <option value="ATENDENTE">Atendente</option>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/usuarios}" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-dark">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
